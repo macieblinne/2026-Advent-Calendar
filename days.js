@@ -126,12 +126,21 @@ export const DAYS = [
     cta: "See tonight's plan",
     movie: 'Elf', movieYear: '2003', movieLen: '1h 37m', movieWhy: "Buddy the Elf, a sea of syrup, and the single most sincere performance ever put on film. It's the one I put on every year and laugh at every time.",
     treats: [
-      { title: 'Hot cocoa rice krispie treats', makes: 'Makes 16 squares', time: '20 minutes',
-        need: ['6 tablespoons butter 🧈', '1 bag (10 oz) mini marshmallows, plus 1 cup more for folding in ☁️', '¼ cup unsweetened cocoa powder 🍫', '¼ teaspoon salt 🧂', '1 teaspoon vanilla extract 🍦', '6 cups crispy rice cereal 🥣'],
-        steps: ['Butter a 9×9 pan. Melt **6 tablespoons butter** in a large pot over medium-low heat and let it cook until it smells nutty and turns golden, 3 to 4 minutes.', 'Add **1 bag mini marshmallows** and stir until melted and smooth. Stir in **¼ cup cocoa**, **¼ teaspoon salt** and **1 teaspoon vanilla**.', 'Take the pot off the heat. Fold in **6 cups rice cereal** until coated, then fold in the **extra cup of marshmallows** so a few stay whole.', 'Press gently into the pan with buttered hands. Let set 30 minutes, then cut into squares.'] },
-      { title: 'Hot negroni', makes: 'Makes 1 mug', time: '5 minutes',
-        need: ['1 oz gin 🍸', '1 oz Campari 🍊', '1 oz sweet vermouth 🍷', '½ oz fresh lemon juice 🍋', '4 oz hot chamomile tea 🍵', 'A strip of orange peel 🍊'],
-        steps: ['Brew **4 oz chamomile tea**, strong, and keep it hot.', 'In a small pot over low heat, warm **1 oz gin**, **1 oz Campari** and **1 oz sweet vermouth** until steaming. Don\'t let it boil.', 'Pour into a mug, add the tea and **½ oz lemon juice**, and stir.', 'Twist a **strip of orange peel** over the top and drop it in.'] }
+      { title: 'Malted honey butter brioche fingers', makes: 'Makes about 16 fingers', time: '30 minutes',
+        need: ['3½ tablespoons (50 g) softened butter 🧈', '¼ cup (50 g) brown sugar 🥄', '1 tablespoon (20 g) honey 🍯', '2 teaspoons malted milk powder, such as Horlicks or Ovaltine 🥛', '4 thick slices of brioche, crusts removed, cut into ½-inch fingers 🍞', 'A pinch of salt 🧂'],
+        steps: ['Heat the oven to **320°F**, or an air fryer to **350°F**.',
+          'In a bowl, beat **3½ tablespoons softened butter**, **¼ cup brown sugar**, **1 tablespoon honey**, **a pinch of salt** and **2 teaspoons malted milk powder** until light and fluffy.',
+          'Spread the mixture generously over all sides of the **brioche fingers** and lay them on a parchment-lined baking sheet.',
+          'Air fryer: cook **9 minutes**, flip, then **6 to 8 minutes** more until deep golden brown. Oven: bake **10 minutes**, flip, then **8 to 10 minutes** more.',
+          'Let them cool for **10 minutes** so they crisp up, then serve them alongside the hot chocolate for dipping.'],
+        shortcut: "No time to bake? Feel Good French Toast Sticks from the Whole Foods freezer aisle dip just as happily." },
+      { title: 'Parisian hot chocolate', makes: 'Makes 2 small cups', time: '10 minutes',
+        need: ['1¼ cups (300 ml) whole milk 🥛', '7 oz (200 g) 70% dark chocolate, finely chopped 🍫', '2 teaspoons light brown sugar, or to taste 🟤', 'A pinch of sea salt 🧂', 'Optional: a splash of whiskey per cup 🥃'],
+        steps: ['Warm **1¼ cups whole milk** in a medium saucepan over medium heat until steaming but not boiling.',
+          'Take it off the heat and whisk in **7 oz chopped dark chocolate** until smooth and fully melted.',
+          'Return to low heat and whisk constantly for **2 to 3 minutes** until it thickens slightly.',
+          'Taste and add **2 teaspoons light brown sugar** and **a generous pinch of sea salt**, adjusting the sweetness to your liking.',
+          'Pour into small cups. This is rich, so a little goes a long way. For a grown-up cup, add **a splash of whiskey** before pouring.'] }
     ] },
 
   { name: 'Strength', keys: ['Courage', 'Creatures'], type: 'creature',

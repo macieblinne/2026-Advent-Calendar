@@ -647,7 +647,7 @@ function sheetBodyInner(n) {
           <div class="tk-bottom"><span>Showtime</span><b>Whenever you're in pajamas</b></div></div>
         <div class="lbl" style="margin-top:8px">Concessions</div>
         ${(d.treats || []).map((t, k) => `<div class="treat ${open === k ? 'open' : ''}"><button class="treat-head" data-act="treat" data-k="${k}" aria-expanded="${open === k}"><span><b>${esc(t.title)}</b><small>${esc(t.makes)} · ${esc(t.time)}${t.zero ? ' · zero-proof' : ''}</small></span>${I.chev}</button>
-          ${open === k ? `<div class="treat-body"><div class="lbl">You'll need</div>${t.need.map(ing).join('')}<div class="lbl" style="margin-top:10px">How to make it</div>${t.steps.map((st, i) => `<div class="numstep"><b>${i + 1}</b><span>${bold(st)}</span></div>`).join('')}</div>` : ''}</div>`).join('')}`;
+          ${open === k ? `<div class="treat-body"><div class="lbl">You'll need</div>${t.need.map(ing).join('')}<div class="lbl" style="margin-top:10px">How to make it</div>${t.steps.map((st, i) => `<div class="numstep"><b>${i + 1}</b><span>${bold(st)}</span></div>`).join('')}${t.shortcut ? `<div class="note" style="margin-top:10px">${esc(t.shortcut)}</div>` : ''}</div>` : ''}</div>`).join('')}`;
     }
     case 'question': case 'word': {
       if (first && !edit) return `<div class="q">${esc(d.question)}</div><div class="box editable"><div class="lbl">Your ${d.noun}</div><div style="font-size:16px;white-space:pre-wrap">${esc(summ(first))}</div>${PENCIL}</div>
