@@ -961,3 +961,10 @@ button.den[disabled]{opacity:1;cursor:default}
 @media (max-height:760px){.xrays,.xstar,.xfan{top:29%}.xc{transform:rotate(var(--a)) translateY(-126px)}@keyframes xcard{from{transform:rotate(var(--a)) translateY(0) scale(.3);opacity:0}to{transform:rotate(var(--a)) translateY(-126px) scale(1);opacity:1}}.xtitle{margin-top:calc(29vh + 168px)}}
 @media (max-height:700px){.xfan{display:flex}.xtitle{margin-top:calc(29vh + 168px)}}
 @media (prefers-reduced-motion:reduce){.xfan{animation:none}}
+
+.paths{display:flex;flex-direction:column;gap:10px}
+.path{display:flex;flex-direction:column;gap:3px;text-align:left;padding:14px 16px;border:1.5px solid var(--line);border-radius:16px;background:var(--white);color:var(--ink);width:100%}
+.path b{font-weight:500;font-size:16px}.path span{font-size:14px;color:var(--ink2)}
+.path:active{background:var(--pale)}
+.stepcard{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:16px;background:var(--pale);color:var(--ink)}
+.stepcard .sn{flex-shrink:0;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--white);display:grid;place-items:center;font-family:var(--display);font-size:14px}

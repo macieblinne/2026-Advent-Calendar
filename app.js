@@ -799,7 +799,17 @@ function sheetBodyInner(n) {
           <div class="note">${done} of ${d.cats.length} favorites added${extras.length ? `, plus ${extras.length} more` : ''}. Each photo goes onto the mood board in the Circle as soon as you pick it.</div>${got.length ? seeAll(n, d.all) : ''}`;
       }
       const ph = mine(n, 'photo'), full = d.max && ph.length >= d.max;
-      return `${d.hint ? `<div style="color:var(--ink2)">${esc(d.hint)}</div>` : ''}${ph.length ? `<div class="lbl">Your ${ph.length === 1 ? 'photo' : 'photos'}${d.max ? ` · ${ph.length} of ${d.max}` : ''}</div><div class="pgrid">${ph.map(p => `<button data-act="view" data-id="${p.id}" aria-label="Open photo"><img src="${esc(p.body.url)}" alt="${esc(p.body.caption || 'Your photo')}"></button>`).join('')}</div>` : ''}
+      let craft = '';
+      if (d.craft) {
+        const pk = store.get('path' + n, null);
+        if (pk == null) { craft = `<div class="q">Which ornament are you making?</div><div class="paths">${d.craft.map((c, k) => `<button class="path" data-act="path" data-n="${n}" data-k="${k}"><b>${esc(c.title)}</b><span>${esc(c.sub)}</span></button>`).join('')}</div>`; if (!ph.length) return craft; }
+        else { const c = d.craft[pk], i = Math.min(ui.step || 0, c.steps.length - 1), last = i === c.steps.length - 1;
+          craft = `<div class="lbl">Step ${i + 1} of ${c.steps.length}</div><div class="stepcard"><span class="sn">${i + 1}</span><div style="font-size:16px;line-height:1.5">${esc(c.steps[i])}</div></div>
+            <div class="postrow"><button class="btn quiet small" data-act="step" data-d="-1" ${i === 0 ? 'disabled' : ''}>Back</button>${last ? '' : `<button class="btn small" data-act="step" data-d="1">Next step</button>`}<button class="linkbtn" data-act="path" data-n="${n}" data-k="" style="margin-left:auto">Other ornament</button></div>
+            ${last || ph.length ? `<div class="rule" aria-hidden="true"><i></i>${I.spark(14, '#8496C4')}<i></i></div><div class="q" style="font-size:17px">Now show us how it turned out</div>` : ''}`;
+          if (!last && !ph.length) return craft; }
+      }
+      return craft + `${d.hint ? `<div style="color:var(--ink2)">${esc(d.hint)}</div>` : ''}${ph.length ? `<div class="lbl">Your ${ph.length === 1 ? 'photo' : 'photos'}${d.max ? ` · ${ph.length} of ${d.max}` : ''}</div><div class="pgrid">${ph.map(p => `<button data-act="view" data-id="${p.id}" aria-label="Open photo"><img src="${esc(p.body.url)}" alt="${esc(p.body.caption || 'Your photo')}"></button>`).join('')}</div>` : ''}
         ${full ? `<div class="note">That's all ${d.max}. Open a photo to delete it if you want to swap one.</div>` : `<label class="photo-pick" for="file">${ui.photo ? `<img src="${ui.photo.url}" alt="Your chosen photo">` : `${I.cam}<span>${ph.length ? 'Add another photo' : 'Choose a photo'}</span>`}</label>
         <input class="sr" type="file" id="file" accept="image/*" data-n="${n}">`}
         ${ui.photo && !full ? `<div class="field"><label class="lbl" for="capt">${esc(d.captionLabel || 'Say something about it')}</label><input type="text" id="capt" maxlength="140"></div>${postRow('', d.noun, `data-act="post-photo" data-n="${n}" ${ui.busy ? 'disabled' : ''}`)}` : ''}
@@ -1268,6 +1278,7 @@ const acts = {
   respin() { if (ui.up) return acts.toggle(); const f = document.querySelector('.stage .flip'); if (f) { f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); } },
   edit() { ui.edit = true; refreshBody(true); },
   tab(el) { ui.tab = el.dataset.tab; refreshBody(); },
+  path(el) { const n = +el.dataset.n; if (el.dataset.k === '') store.del('path' + n); else store.set('path' + n, +el.dataset.k); ui.step = 0; refreshBody(); },
   step(el) { ui.step = Math.max(0, (ui.step || 0) + +el.dataset.d); refreshBody(); },
   tick(el) { const k = 'tick' + el.dataset.n, t = store.get(k, []); t[+el.dataset.i] = !t[+el.dataset.i]; store.set(k, t); refreshBody(); },
   'save-image'(el) { checklistImage(+el.dataset.n); },
