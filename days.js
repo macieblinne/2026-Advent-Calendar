@@ -132,7 +132,7 @@ export const DAYS = [
         steps: ['Heat the oven to **320°F**, or an air fryer to **350°F**.',
           'In a bowl, beat **3½ tablespoons softened butter**, **¼ cup brown sugar**, **1 tablespoon honey**, **a pinch of salt** and **2 teaspoons malted milk powder** until light and fluffy.',
           'Spread the mixture generously over all sides of the **brioche fingers** and lay them on a parchment-lined baking sheet.',
-          'Air fryer: cook **9 minutes**, flip, then **6 to 8 minutes** more until deep golden brown. Oven: bake **10 minutes**, flip, then **8 to 10 minutes** more.',
+          'Time to cook, until deep golden brown:\n**Air fryer:** 9 minutes, flip, then 6 to 8 minutes more.\n**Oven:** 10 minutes, flip, then 8 to 10 minutes more.',
           'Let them cool for **10 minutes** so they crisp up, then serve them alongside the hot chocolate for dipping.'],
         shortcut: "No time to bake? Feel Good French Toast Sticks from the Whole Foods freezer aisle dip just as happily." },
       { title: 'Parisian hot chocolate', makes: 'Makes 2 small cups', time: '10 minutes',

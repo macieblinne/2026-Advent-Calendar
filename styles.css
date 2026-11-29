@@ -968,3 +968,7 @@ button.den[disabled]{opacity:1;cursor:default}
 .path:active{background:var(--pale)}
 .stepcard{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:16px;background:var(--pale);color:var(--ink)}
 .stepcard .sn{flex-shrink:0;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--white);display:grid;place-items:center;font-family:var(--display);font-size:14px}
+
+.numstep .subs{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
+.numstep .subs li{position:relative;padding-left:14px}
+.numstep .subs li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--periwinkle)}

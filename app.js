@@ -635,7 +635,7 @@ function sheetBodyInner(n) {
     case 'letter': return letter(d.letter, n);
     case 'gift': return `<div class="box dark"><div class="eyebrow">A small treat</div><div class="display" style="font-size:24px;color:var(--lime)">Coffee on me</div><div>${esc(d.gift.replace('{name}', me.name))}</div></div>${d.giftLink ? `<a class="btn" href="${esc(d.giftLink)}" target="_blank" rel="noopener" style="align-self:flex-start">${esc(d.giftLinkLabel || 'Open Venmo')}</a>` : ''}`;
     case 'movie': {
-      const bold = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+      const bold = t => { const [head, ...subs] = t.split('\n'); const b = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>'); return b(head) + (subs.length ? `<ul class="subs">${subs.map(s => `<li>${b(s.replace(/^[-•]\s*/, ''))}</li>`).join('')}</ul>` : ''); };
       const ing = it => `<div class="mini-ing"><span>${esc(it.replace(/\s*(\p{Extended_Pictographic}\uFE0F?)\s*$/u, ''))}</span>${/(\p{Extended_Pictographic})\uFE0F?\s*$/u.test(it) ? `<em>${it.match(/(\p{Extended_Pictographic}\uFE0F?)\s*$/u)[1]}</em>` : ''}</div>`;
       const open = ui.treat == null ? -1 : ui.treat;
       let poster = d.poster || store.get('poster' + n, '');
