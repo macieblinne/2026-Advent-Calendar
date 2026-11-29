@@ -131,10 +131,7 @@ export const DAYS = [
         steps: ['Butter a 9×9 pan. Melt **6 tablespoons butter** in a large pot over medium-low heat and let it cook until it smells nutty and turns golden, 3 to 4 minutes.', 'Add **1 bag mini marshmallows** and stir until melted and smooth. Stir in **¼ cup cocoa**, **¼ teaspoon salt** and **1 teaspoon vanilla**.', 'Take the pot off the heat. Fold in **6 cups rice cereal** until coated, then fold in the **extra cup of marshmallows** so a few stay whole.', 'Press gently into the pan with buttered hands. Let set 30 minutes, then cut into squares.'] },
       { title: 'Hot negroni', makes: 'Makes 1 mug', time: '5 minutes',
         need: ['1 oz gin 🍸', '1 oz Campari 🍊', '1 oz sweet vermouth 🍷', '½ oz fresh lemon juice 🍋', '4 oz hot chamomile tea 🍵', 'A strip of orange peel 🍊'],
-        steps: ['Brew **4 oz chamomile tea**, strong, and keep it hot.', 'In a small pot over low heat, warm **1 oz gin**, **1 oz Campari** and **1 oz sweet vermouth** until steaming. Don\'t let it boil.', 'Pour into a mug, add the tea and **½ oz lemon juice**, and stir.', 'Twist a **strip of orange peel** over the top and drop it in.'] },
-      { title: 'Spiced cranberry shrub', makes: 'Makes 1 glass', time: '5 minutes', zero: true,
-        need: ['[Shrub ingredients to come]'],
-        steps: ['[Steps to come]'] }
+        steps: ['Brew **4 oz chamomile tea**, strong, and keep it hot.', 'In a small pot over low heat, warm **1 oz gin**, **1 oz Campari** and **1 oz sweet vermouth** until steaming. Don\'t let it boil.', 'Pour into a mug, add the tea and **½ oz lemon juice**, and stir.', 'Twist a **strip of orange peel** over the top and drop it in.'] }
     ] },
 
   { name: 'Strength', keys: ['Courage', 'Creatures'], type: 'creature',
