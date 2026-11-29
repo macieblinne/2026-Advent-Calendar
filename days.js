@@ -125,6 +125,7 @@ export const DAYS = [
     blurb: "The Moon hangs low between two towers and silvers a winding path, and everything beneath it turns a little dreamlike. This is the card of imagination and stories told after dark. Some nights are made for staying in and letting one unfold. Tonight I've chosen a holiday film for us, with a snack and a warm drink to go with it. Find your coziest blanket and snuggle up.",
     cta: "See tonight's plan",
     movie: 'Elf', movieYear: '2003', movieLen: '1h 37m', movieWhy: "Buddy the Elf, a sea of syrup, and the single most sincere performance ever put on film. It's the one I put on every year and laugh at every time.",
+    treatsCredit: 'Both recipes adapted from The Culinary Cartel.',
     treats: [
       { title: 'Malted honey butter brioche fingers', makes: 'Makes about 16 fingers', time: '30 minutes',
         need: ['3½ tablespoons (50 g) softened butter 🧈', '¼ cup (50 g) brown sugar 🥄', '1 tablespoon (20 g) honey 🍯', '2 teaspoons malted milk powder, such as Horlicks or Ovaltine 🥛', '4 thick slices of brioche, crusts removed, cut into ½-inch fingers 🍞', 'A pinch of salt 🧂'],
