@@ -289,7 +289,7 @@ function render() {
   if (ui.circleTip && r.a !== 'card') ui.circleTip = false;
   if (ui.circleTip) html += `<div class="notice at-card" role="status"><a href="#/circle/${+r.b}"><span class="eyebrow">Posted</span><b>Your answer is in the Circle</b><span>Tap to see what everyone else said.</span></a><button data-act="notice-x" aria-label="Dismiss">${I.x}</button></div>`;
   html += overlays();
-  { const pd = store.get('pretend', null); if (pd && !me) html += `<div class="pretend">Pretend date: ${esc(pd)}</div>`; }
+  { const pd = store.get('pretend', null); if (pd && !me) html += `<button class="pretend" data-act="pretend-off">Pretend date: ${esc(pd)} · tap to clear</button>`; }
   $app.innerHTML = html;
   if (tabSwitch) { const pg = $app.querySelector('.page'); if (pg) pg.classList.add('enter', tabSwitch); }
   { const f = $app.querySelector('.circle .feed'); if (f && ui.top) [...f.children].slice(0, 14).forEach((el, i) => { el.classList.add('rise'); el.style.animationDelay = (i * 32) + 'ms'; }); }
@@ -1260,6 +1260,7 @@ const acts = {
   'xmas-done'() { xmasSeenFlag = true; go('#/spread'); },
   'xmas-again'() { render(); },
   'view-url'(el) { ui.viewer = { ids: [], at: null, one: { url: el.dataset.url, name: el.dataset.name || '', cap: el.dataset.cap || '' } }; render(); },
+  'pretend-off'() { store.del('pretend'); render(); },
   'wheel-open'(el, ev) { if (ev) ev.preventDefault(); if (S.draw) store.set('drawSeen', S.draw.at); ui.wheel = true; render(); },
   'wheel-close'(el, ev) { if (ev && ev.target.closest('.wheelbox') && !el.closest('[data-act="wheel-close"].btn') && el.tagName !== 'A' && el.tagName !== 'BUTTON') return; ui.wheel = false; render(); },
   'notice-x'() { if (ui.circleTip) { ui.circleTip = false; document.querySelector('.notice.at-card')?.remove(); return; } if (S.draw) store.set('drawSeen', S.draw.at); document.querySelector('.notice')?.remove(); },
