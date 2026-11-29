@@ -453,7 +453,7 @@ function deckPage() {
     <div class="hero"><span class="glow"></span><span class="ring">${I.spark(18, '#DDF23C')}</span><span class="holder" id="dhero">${h.hero}</span></div>
     <div class="dcap" id="dcap" aria-live="polite">${h.cap}</div>
     <div class="dcta" id="dcta">${h.cta}</div>
-    ${T === 25 && !w.length ? `<a class="spreadlink" href="#/circle/24">Read the group card</a>` : `<a class="spreadlink" href="#/spread">Your spread · <span data-num="deck" data-val="${o}">${o}</span> of 24 revealed</a>`}
+    ${T === 25 && !w.length ? `<a class="spreadlink" href="#/circle/24">Read the group card</a>` : `<a class="spreadlink" href="#/spread"><span>Your spread · <span data-num="deck" data-val="${o}">${o}</span> of 24 revealed</span></a>`}
     ${fanHtml()}
   </div>`;
 }
@@ -638,8 +638,9 @@ function sheetBodyInner(n) {
       const bold = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
       const ing = it => `<div class="mini-ing"><span>${esc(it.replace(/\s*(\p{Extended_Pictographic}\uFE0F?)\s*$/u, ''))}</span>${/(\p{Extended_Pictographic})\uFE0F?\s*$/u.test(it) ? `<em>${it.match(/(\p{Extended_Pictographic}\uFE0F?)\s*$/u)[1]}</em>` : ''}</div>`;
       const open = ui.treat == null ? -1 : ui.treat;
-      const poster = d.poster || store.get('poster' + n, '');
+      let poster = d.poster || store.get('poster' + n, '');
       if (!poster && ui.posterTried !== n) { ui.posterTried = n; fetchPoster(n); }
+      if (!poster && (ui.posterState === 'fail' || ui.posterState === 'none') && ART[n]) poster = ART[n];
       return `<div class="ticket"><div class="tk-top"><div class="tk-poster">${poster && (coverOk(poster) || poster.startsWith('art/')) ? `<img src="${esc(poster)}" alt="${esc(d.movie)} poster">` : `<span>${I.emblem(44, '#F5F8FF')}${ui.posterState === 'loading' ? '<small>Loading poster…</small>' : ui.posterState === 'fail' ? '<small>Poster unavailable</small>' : ''}</span>`}</div>
           <div class="tk-info"><div class="tk-admit">Admit one</div><div class="display tk-title">${esc(d.movie)}</div><div class="tk-meta">${esc(d.movieYear || '')}${d.movieLen ? ` · ${esc(d.movieLen)}` : ''}</div><div class="tk-why">${esc(d.movieWhy)}</div></div></div>
           <div class="tk-tear"></div>
@@ -686,7 +687,7 @@ function sheetBodyInner(n) {
       const isBook = d.type === 'yourpick';
       const top = isBook
         ? `<div class="box dark chosen">${cover({ title: d.pickTitle, cover: pickCover(d) })}<div><div class="eyebrow">${esc(HOST_NAME)}'s pick</div><div class="display" style="font-size:20px;line-height:1.2">${esc(d.pickTitle)}</div><div class="soft">by ${esc(d.pickBy)}</div><div style="margin-top:6px">${esc(d.pickWhy)}</div></div></div>`
-        : (d.link ? `<a class="btn quiet" href="${esc(d.link)}" target="_blank" rel="noopener">${esc(d.linkLabel)}</a>` : `<div class="box"><div class="lbl">The playlist</div><div style="color:var(--ink2)">[${esc(HOST_NAME)}, your playlist link goes here.]</div></div>`);
+        : (d.link ? '' : `<div class="box"><div class="lbl">The playlist</div><div style="color:var(--ink2)">[${esc(HOST_NAME)}, your playlist link goes here.]</div></div>`);
       const sq = isBook ? '' : ' sq', thing = isBook ? 'book' : 'song';
       const mineList = my.length ? `<div class="lbl">You added</div>${my.map(p => `<div class="entry book">${cover(p.body, 'sm' + sq)}<span><b>${esc(p.body.title)}</b><small>${esc(p.body.by || '')}</small></span><button data-act="del" data-id="${p.id}" aria-label="Remove ${esc(p.body.title)}">${I.x}</button></div>`).join('')}` : '';
       const queue = ui.queue || [];
@@ -696,7 +697,7 @@ function sheetBodyInner(n) {
       const form = true ? songForm : ui.book
         ? `<div class="box chosen">${cover(ui.book, sq)}<div><div class="lbl">Your ${thing}</div><div class="display" style="font-size:19px;line-height:1.2">${esc(ui.book.title)}</div><div style="color:var(--ink2)">${esc(ui.book.by || '')}</div><button class="linkbtn" data-act="book-clear">Choose a different ${thing}</button></div></div>${postRow('', d.noun, `data-act="post-book" data-n="${n}"`)}`
         : `<div class="field"><label class="lbl" for="bq">Search for a ${thing}</label><input type="text" id="bq" maxlength="80" autocomplete="off" placeholder="${isBook ? 'Title or author' : 'Song or artist'}"></div><div id="bres">${bookResults()}</div>`;
-      return `${top}${mineList}<div class="q">${esc(d.question)}</div>${form}${my.length ? seeAll(n, isBook ? 'See the whole shelf' : 'See the playlist') : ''}`;
+      return `${top}${mineList}<div class="q">${esc(d.question)}</div>${form}${my.length ? (isBook ? seeAll(n, 'See the whole shelf') : `<a class="btn quiet" href="#/circle/${n}">See the playlist</a>`) : ''}`;
     }
     case 'private': {
       const v = store.get('priv' + n, []), saved = v.filter(Boolean);
@@ -1212,7 +1213,10 @@ async function recipePdf(n) {
 async function fetchPoster(n) {
   const d = DAYS[n - 1]; ui.posterState = 'loading';
   try {
-    const q = async term => { const r = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(term)}&media=movie&entity=movie&limit=10&country=US`); const j = await r.json(); return j.results || []; };
+    const q = term => new Promise((res, rej) => { const cb = 'itp' + Date.now() + Math.floor(Math.random() * 1e4), s = document.createElement('script'), t = setTimeout(() => { done(); rej(new Error('timeout')); }, 8000);
+      const done = () => { clearTimeout(t); delete window[cb]; s.remove(); };
+      window[cb] = j => { done(); res(j.results || []); }; s.onerror = () => { done(); rej(new Error('load')); };
+      s.src = `https://itunes.apple.com/search?term=${encodeURIComponent(term)}&media=movie&entity=movie&limit=10&country=US&callback=${cb}`; document.head.appendChild(s); });
     let res = await q(d.movie);
     const want = d.movie.toLowerCase(), yr = d.movieYear || '';
     let m = res.find(m => (m.trackName || '').toLowerCase() === want && (m.releaseDate || '').startsWith(yr)) || res.find(m => (m.trackName || '').toLowerCase() === want) || res.find(m => (m.trackName || '').toLowerCase().startsWith(want + ' ')) || res[0];
