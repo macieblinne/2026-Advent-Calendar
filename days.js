@@ -68,7 +68,7 @@ export const DAYS = [
         steps: ['Find an ornament that has seen better days. Plain, chipped or simply not you anymore.',
           'Wipe it with a little rubbing alcohol so the paint has something to hold on to.',
           'Gather what you have: paint pens, acrylics and a brush, even nail polish works on glass.',
-          'Paint it. Dots, stripes, stars, your initials, a tiny snow scene. Simple shapes look best.',
+          'Paint it. Dots, stripes, stars, your initials, a tiny snow scene.',
           'Let it dry for fifteen minutes, then add a second layer or a second colour.',
           'Hang it where you will see it, then take a photo for the Circle.'] } ] },
 
