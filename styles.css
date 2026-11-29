@@ -972,3 +972,6 @@ button.den[disabled]{opacity:1;cursor:default}
 .numstep .subs{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
 .numstep .subs li{position:relative;padding-left:14px}
 .numstep .subs li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--periwinkle)}
+
+.seeall{justify-content:space-between;padding:0 18px 0 20px;width:100%}
+.seeall svg{flex-shrink:0;opacity:.8}

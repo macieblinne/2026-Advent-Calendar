@@ -572,7 +572,7 @@ function refreshBody(animate) {
 }
 const PENCIL = '<button class="pencil" data-act="edit" aria-label="Edit"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.500 3.500l3 3L6 15H3v-3z"/><path d="M10 5l3 3"/></svg></button>';
 const postRow = (label, noun, attrs = '') => `<div class="postrow"><button class="btn" ${attrs}>${I.up}${label || 'Post to the Circle'}</button><div class="note">Your ${noun} will appear in the Circle.</div></div>`;
-const seeAll = (n, label = "See everyone's answers") => `<a class="linkbtn" href="#/circle/${n}" style="display:inline-flex;align-items:center">${label}</a>`;
+const seeAll = (n, label = "See everyone's answers") => `<a class="btn quiet seeall" href="#/circle/${n}">${label}<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>`;
 const privateTag = `<div class="private">${I.lock}Only you can see this</div>`;
 // A letter on ruled paper, with the day's card as the stamp.
 const letter = (lines, n) => `<div class="paper"><div class="postage"><span class="mark"><b>Dec ${n}</b><i>The Winter Oracle</i></span><span class="stamp">${ART[n] ? `<img src="${ART[n]}" alt="">` : `<em>${NUMERALS[n - 1]}</em>`}</span></div>
@@ -697,7 +697,7 @@ function sheetBodyInner(n) {
       const form = true ? songForm : ui.book
         ? `<div class="box chosen">${cover(ui.book, sq)}<div><div class="lbl">Your ${thing}</div><div class="display" style="font-size:19px;line-height:1.2">${esc(ui.book.title)}</div><div style="color:var(--ink2)">${esc(ui.book.by || '')}</div><button class="linkbtn" data-act="book-clear">Choose a different ${thing}</button></div></div>${postRow('', d.noun, `data-act="post-book" data-n="${n}"`)}`
         : `<div class="field"><label class="lbl" for="bq">Search for a ${thing}</label><input type="text" id="bq" maxlength="80" autocomplete="off" placeholder="${isBook ? 'Title or author' : 'Song or artist'}"></div><div id="bres">${bookResults()}</div>`;
-      return `${top}${mineList}<div class="q">${esc(d.question)}</div>${form}${my.length ? `<a class="btn quiet" href="#/circle/${n}">${isBook ? 'See the whole shelf' : 'See the playlist'}</a>` : ''}`;
+      return `${top}${mineList}<div class="q">${esc(d.question)}</div>${form}${my.length ? seeAll(n, isBook ? 'See the whole shelf' : 'See the playlist') : ''}`;
     }
     case 'private': {
       const v = store.get('priv' + n, []), saved = v.filter(Boolean);
