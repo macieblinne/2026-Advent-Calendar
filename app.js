@@ -697,7 +697,7 @@ function sheetBodyInner(n) {
       const form = true ? songForm : ui.book
         ? `<div class="box chosen">${cover(ui.book, sq)}<div><div class="lbl">Your ${thing}</div><div class="display" style="font-size:19px;line-height:1.2">${esc(ui.book.title)}</div><div style="color:var(--ink2)">${esc(ui.book.by || '')}</div><button class="linkbtn" data-act="book-clear">Choose a different ${thing}</button></div></div>${postRow('', d.noun, `data-act="post-book" data-n="${n}"`)}`
         : `<div class="field"><label class="lbl" for="bq">Search for a ${thing}</label><input type="text" id="bq" maxlength="80" autocomplete="off" placeholder="${isBook ? 'Title or author' : 'Song or artist'}"></div><div id="bres">${bookResults()}</div>`;
-      return `${top}${mineList}<div class="q">${esc(d.question)}</div>${form}${my.length ? (isBook ? seeAll(n, 'See the whole shelf') : `<a class="btn quiet" href="#/circle/${n}">See the playlist</a>`) : ''}`;
+      return `${top}${mineList}<div class="q">${esc(d.question)}</div>${form}${my.length ? `<a class="btn quiet" href="#/circle/${n}">${isBook ? 'See the whole shelf' : 'See the playlist'}</a>` : ''}`;
     }
     case 'private': {
       const v = store.get('priv' + n, []), saved = v.filter(Boolean);
