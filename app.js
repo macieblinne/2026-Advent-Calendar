@@ -44,7 +44,7 @@ function dayNum() {
 }
 const unlocked = () => Math.min(dayNum(), 24);
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-const opened = () => store.get('opened', []);
+const opened = () => { const u = unlocked(); return store.get('opened', []).filter(n => n <= u); };
 function markOpened(n) { const o = opened(); if (!o.includes(n)) { o.push(n); store.set('opened', o); } }
 const waiting = () => { const o = opened(), w = []; for (let i = 1; i <= unlocked(); i++) if (!o.includes(i)) w.push(i); return w; };
 
@@ -1394,7 +1394,7 @@ const acts = {
   'test-wrap'() { store.set('opened', []); ui.tester = false; toast('Every card is hidden again'); go('#/'); },
   'test-day'(el) {
     const d = el.dataset.d; ui.tester = false; xmasSeenFlag = false;
-    if (d === 'real') store.del('pretend');
+    if (d === 'real') { store.del('pretend'); store.set('opened', store.get('opened', []).filter(n => n <= unlocked())); }
     else if (d === 'xmas') { store.set('pretend', `${YEAR}-12-25`); store.set('opened', Array.from({ length: 24 }, (_, i) => i + 1)); }
     else {
       const n = +d; store.set('pretend', n === 0 ? `${YEAR}-11-27` : n === 25 ? `${YEAR}-12-26` : `${YEAR}-12-${String(n).padStart(2, '0')}`);
