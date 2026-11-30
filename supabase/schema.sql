@@ -165,7 +165,7 @@ begin
   select count(*) into n from public.posts where kind = 'cause';
   if n = 0 then raise exception 'no_entries'; end if;
   select body->>'cause' into winner from public.posts where kind = 'cause' order by random() limit 1;
-  result := json_build_object('cause', winner, 'entries', n, 'total', n * 5, 'at', now());
+  result := json_build_object('cause', winner, 'entries', n, 'total', n * 2, 'at', now());
   insert into public.app_config(key, value) values ('draw', result::text);
   return result;
 end $$;

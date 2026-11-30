@@ -50,7 +50,7 @@ export const DAYS = [
     count: 3, save: 'Save my three' },
 
   { name: 'Justice', keys: ['Balance', 'Generosity'], type: 'charity',
-    blurb: "Justice sits very still, a sword in one hand and golden scales in the other, weighing the world until it balances. She teaches that what we give comes back around, though rarely the way we expect. Today we tip the scales toward kindness together. Add up to three causes you care about to the pot. Each entry adds $5 and tonight one cause is drawn at random to receive it all.",
+    blurb: "Justice sits very still, a sword in one hand and golden scales in the other, weighing the world until it balances. She teaches that what we give comes back around, though rarely the way we expect. Today we tip the scales toward kindness together. Add up to three causes you care about to the pot. Each entry adds $2 and tonight one cause is drawn at random to receive it all.",
     cta: 'Add to the pot', circle: 'The giving pot', noun: 'cause' },
 
   { name: 'The Magician', keys: ['Alchemy', 'Handmade'], type: 'photo', max: 1, noun: 'photo',

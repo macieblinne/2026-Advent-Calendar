@@ -11,6 +11,7 @@ const store = {
   set(k, v) { try { localStorage.setItem('dd:' + k, JSON.stringify(v)); } catch (e) {} },
   del(k) { try { localStorage.removeItem('dd:' + k); } catch (e) {} }
 };
+const POT = 2; // dollars per cause entry; mirror of n * 2 in supabase draw()
 const EMOJI = ['❤️', '😂', '🥹', '😮', '🎄', '☃️'];
 const EMOJI_NAME = ['Love', 'Ha ha', 'Aww', 'Wow', 'Festive', 'Cozy'];
 const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty', 'twenty-one', 'twenty-two', 'twenty-three', 'twenty-four', 'twenty-five'];
@@ -833,7 +834,7 @@ function creatureResult(d, tally) {
 }
 function charityBody(n, d) {
   const all = S.posts.filter(p => p.kind === 'cause'), my = mine(n, 'cause'), list = causes(), friends = new Set(all.map(p => p.member_id)).size;
-  const pot = `<div class="box dark pot"><div><div class="eyebrow">${S.draw ? 'The pot' : 'The pot so far'}</div><div class="soft" style="font-size:13px">${plural(all.length, 'entry').replace('entrys', 'entries')} from ${plural(friends, 'friend')}</div></div><div class="amt">$${all.length * 5}</div></div>`;
+  const pot = `<div class="box dark pot"><div><div class="eyebrow">${S.draw ? 'The pot' : 'The pot so far'}</div><div class="soft" style="font-size:13px">${plural(all.length, 'entry').replace('entrys', 'entries')} from ${plural(friends, 'friend')}</div></div><div class="amt">$${all.length * POT}</div></div>`;
   let host = '';
   if (me.is_host) {
     host = `<div class="box white"><div class="private">${I.lock}Host view · only you see this</div>
@@ -849,7 +850,7 @@ function charityBody(n, d) {
   return `${pot}
     <div style="display:flex;justify-content:space-between;align-items:baseline"><div class="lbl">Your entries</div><div class="note">${my.length} of 3 used</div></div>
     ${my.map(p => `<div class="entry"><span>${esc(p.body.cause)}</span><button data-act="del" data-id="${p.id}" aria-label="Remove ${esc(p.body.cause)}">${I.x}</button></div>`).join('')}
-    ${left > 0 && list.length ? `<div class="lbl" style="margin-top:4px">In the pot</div>${list.slice(0, 8).map(c => `<div class="entry"><span>${esc(c.name)} <small style="color:var(--muted)">· ${plural(c.n, 'entry').replace('entrys', 'entries')}</small></span><button class="join" data-act="join" data-n="${n}" data-name="${esc(c.name)}" aria-label="Add my $5 to ${esc(c.name)}">+ Add my $5</button></div>`).join('')}` : ''}
+    ${left > 0 && list.length ? `<div class="lbl" style="margin-top:4px">In the pot</div>${list.slice(0, 8).map(c => `<div class="entry"><span>${esc(c.name)} <small style="color:var(--muted)">· ${plural(c.n, 'entry').replace('entrys', 'entries')}</small></span><button class="join" data-act="join" data-n="${n}" data-name="${esc(c.name)}" aria-label="Add my $${POT} to ${esc(c.name)}">+ Add my $${POT}</button></div>`).join('')}` : ''}
     ${left > 0 ? `<div class="field"><label class="lbl" for="cause">${my.length ? 'Add another cause' : 'Add a cause'}</label><input type="text" id="cause" maxlength="80" autocomplete="off" placeholder="A charity or cause you care about"></div>
       <div id="sugg">${suggHtml('')}</div>${postRow('', d.noun, `data-act="post-cause" data-n="${n}"`)}` : `<div class="note">You've used all three entries. Remove one to change it.</div>`}
     ${host}`;
@@ -889,7 +890,7 @@ function tile(n) {
     goLabel = 'See the vote';
   } else if (d.type === 'charity') {
     title = S.draw ? `The pot went to ${S.draw.cause}` : d.circle;
-    mid = `<div class="ln"><span>${S.draw ? `$${S.draw.total} from ${S.draw.entries} entries.` : `<span data-num="pot-tile" data-val="${posts.length * 5}" data-pre="$">$${posts.length * 5}</span> in the pot so far.`}</span></div>`;
+    mid = `<div class="ln"><span>${S.draw ? `$${S.draw.total} from ${S.draw.entries} entries.` : `<span data-num="pot-tile" data-val="${posts.length * POT}" data-pre="$">$${posts.length * POT}</span> in the pot so far.`}</span></div>`;
     count = plural(causes().length, 'cause'); goLabel = S.draw ? 'See the draw' : 'See all';
   } else if (d.type === 'lies') {
     const left = posts.filter(p => p.member_id !== me.id && myGuess(p.id) == null).length;
@@ -1026,7 +1027,7 @@ function collectionPage(n) {
         return `<div class="brow ${lead ? 'lead' : ''}"><span class="rk">${lead ? I.star(18, '#DDF23C') : rank}</span><span class="who"><b>${esc(p.member_id === me.id ? 'You' : p.name)}</b><span class="pips">${Array.from({ length: p.body.total }, (_, q) => `<i class="${q < p.body.score ? 'on' : ''}"></i>`).join('')}</span></span><span class="sc">${p.body.score}<small>/${p.body.total}</small></span></div>`; }).join('')}</div>
       ${my ? '' : `<a class="btn" href="#/card/${n}" style="align-self:center">Take the quiz</a>`}`; list = [];
   } else if (d.type === 'charity') {
-    top = `<div class="tile"><div class="t">${S.draw ? `The pot went to ${esc(S.draw.cause)}` : 'The pot so far'}</div><div class="ln"><span>${S.draw ? `$${S.draw.total} from ${S.draw.entries} entries, drawn at random.` : `$${posts.length * 5} from ${posts.length} entries. One is drawn on the evening of December 8.`}</span></div></div>
+    top = `<div class="tile"><div class="t">${S.draw ? `The pot went to ${esc(S.draw.cause)}` : 'The pot so far'}</div><div class="ln"><span>${S.draw ? `$${S.draw.total} from ${S.draw.entries} entries, drawn at random.` : `$${posts.length * POT} from ${posts.length} entries. One is drawn on the evening of December 8.`}</span></div></div>
       ${causes().map(c => `<div class="score"><span>${esc(c.name)}</span><b>${c.n}</b></div>`).join('')}`; list = [];
   } else if (d.type === 'lies') {
     const others = posts.filter(p => p.member_id !== me.id), right = others.filter(p => myGuess(p.id) === p.body.lie).length, done = others.filter(p => myGuess(p.id) != null).length;

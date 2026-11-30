@@ -112,7 +112,7 @@ const demo = {
   async draw(token) {
     const d = db(); const me = who(d, token); if (!me.is_host) fail('host_only');
     const c = d.posts.filter(p => p.kind === 'cause'); if (!c.length) fail('no_entries');
-    d.draw = { cause: c[Math.floor(Math.random() * c.length)].body.cause, entries: c.length, total: c.length * 5, at: new Date().toISOString() };
+    d.draw = { cause: c[Math.floor(Math.random() * c.length)].body.cause, entries: c.length, total: c.length * 2, at: new Date().toISOString() };
     save(d); return d.draw;
   },
   upload: (blob) => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(blob); })
