@@ -920,13 +920,13 @@ function circlePage() {
   const ms = [...S.members].sort((a, b) => ((last.get(b.id) || '') > (last.get(a.id) || '') ? 1 : -1));
   const show = ms.slice(0, ms.length > 6 ? 5 : 6), lit = id => last.get(id) && Date.now() - new Date(last.get(id)).getTime() < 864e5;
   const orns = show.map((m, i) => `<div class="orn ${lit(m.id) ? 'on' : ''}"><span class="s" style="height:${i % 2 ? 34 : 16}px"></span><span class="c"></span><span class="o">${picOk(m.avatar) ? `<img src="${esc(m.avatar)}" alt="">` : esc(m.name.charAt(0).toUpperCase())}</span><span class="n">${esc(m.name)}</span></div>`).join('')
-    + (ms.length > 6 ? `<div class="orn more"><span class="s" style="height:34px"></span><span class="c"></span><span class="o">+${ms.length - 5}</span><span class="n">More</span></div>` : '');
+    + (ms.length > 6 ? `<button class="orn more" data-act="friends" aria-label="See everyone in the Circle"><span class="s" style="height:34px"></span><span class="c"></span><span class="o">+${ms.length - 5}</span><span class="n">All</span></button>` : '');
   const feed = items.length
     ? `${today.length ? `<div class="rule">Today · ${MONTHS[n.getMonth()]} ${n.getDate()}</div>${today.map(i => i.html).join('')}` : ''}${earlier.length ? `<div class="rule">Earlier</div>${earlier.map(i => i.html).join('')}` : ''}`
     : `<div class="empty"><div class="t">Quiet as fresh snow</div><div>Nobody has posted yet. Say hello, or reveal today's card and your answer will land here.</div></div>`;
   setTimeout(() => markSeen('chat'));
   return `<div class="page circle">${tabs('circle')}
-    <div class="title-row"><div class="t">The Circle</div><div class="muted" style="font-size:12px">${plural(S.members.length, 'friend')}</div></div>
+    <div class="title-row"><div class="t">The Circle</div><button class="linkbtn" data-act="friends" style="font-size:12px;color:var(--muted);padding:0;min-height:0">${plural(S.members.length, 'friend')}</button></div>
     <div class="orns" style="${show.length < 4 ? 'justify-content:flex-start;gap:18px' : ''}">${orns}</div>
     <div class="feed">${S.offline ? `<div class="err" role="alert">Can't reach the Circle right now. Check your connection.</div>` : ''}${feed}</div>
     <div class="composer">${ui.photo ? `<div class="prev"><img src="${ui.photo.url}" alt="Your chosen photo"><span>Photo ready. Add a note if you like.</span><button class="linkbtn" data-act="photo-clear" style="color:var(--soft)">Remove</button></div>` : ''}
@@ -1091,6 +1091,14 @@ function overlays() {
   }
   if (ui.info) h += `<div class="scrim" data-act="info-close"><div class="dialog" role="dialog" aria-labelledby="inf-t"><div class="lbl">${esc(ui.info.label)}</div><div class="t" id="inf-t">${esc(ui.info.title)}</div><div style="color:var(--ink2)">${esc(ui.info.text)}</div><button class="btn quiet" data-act="info-close">Close</button></div></div>`;
   if (ui.wheel && S.draw) h += wheelHtml();
+  if (ui.friends) {
+    const last = new Map(); S.posts.forEach(p => { const t = last.get(p.member_id); if (!t || p.created_at > t) last.set(p.member_id, p.created_at); });
+    const ms = [...S.members].sort((x, y) => ((last.get(y.id) || '') > (last.get(x.id) || '') ? 1 : -1));
+    const when = id => { const t = last.get(id); if (!t) return 'Hasn\'t posted yet'; const dt = new Date(t), d0 = new Date(), same = dt.toDateString() === d0.toDateString(); if (same) return 'Posted today'; const days = Math.round((d0 - dt) / 864e5); return days <= 1 ? 'Posted yesterday' : `Last posted ${MONTHS[dt.getMonth()]} ${dt.getDate()}`; };
+    h += `<div class="scrim" data-act="friends-close"><div class="dialog" role="dialog" aria-labelledby="fr-t"><div style="display:flex;align-items:center;justify-content:space-between"><div class="t" id="fr-t">Everyone in the Circle</div><button class="round" data-act="friends-close" aria-label="Close" style="color:var(--ink)">${I.x}</button></div>
+      <div class="muted" style="font-size:13px;color:var(--ink2)">${plural(ms.length, 'friend')} so far</div>
+      <div class="pflist" style="max-height:56dvh">${ms.map(m => `<div class="entry">${av(m.name)}<span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${m.id === me.id ? 'You' : esc(m.name)}${m.is_host ? ' <small style="color:var(--ink2)">· host</small>' : ''}</span><small style="color:var(--ink2);white-space:nowrap">${when(m.id)}</small></div>`).join('')}</div></div></div>`;
+  }
   if (ui.profile) {
     h += `<div class="scrim" data-act="profile-close"><div class="dialog" role="dialog" aria-labelledby="pf-t"><div style="display:flex;align-items:center;justify-content:space-between"><div class="t" id="pf-t">Your profile</div><button class="round" data-act="profile-close" aria-label="Close" style="color:var(--ink)">${I.x}</button></div>
       <div class="pfrow"><label class="pfpic" for="pfile">${av(me.name, 'huge')}<span>${ui.picBusy ? 'Adding…' : picOk(S.av[me.name]) ? 'Change photo' : 'Add a photo'}</span></label><input class="sr" type="file" id="pfile" accept="image/*">
@@ -1370,6 +1378,8 @@ const acts = {
   'stamp-bg'(el) { const d = DAYS[+el.dataset.n - 1]; ui.bg = +el.dataset.k; const b = stampBg(d, ui.bg), pn = document.querySelector('#stprev .pn'), st = document.querySelector('#stprev .pstamp'); if (pn) pn.style.cssText = b.css; if (st) st.classList.toggle('photo', b.photo); document.querySelectorAll('.swatches button').forEach((x, i) => { x.classList.toggle('sel', i === ui.bg); x.setAttribute('aria-pressed', i === ui.bg); }); },
   'post-stamp'(el) { const n = +el.dataset.n, v = val('ans'); if (!v) return toast('Type your word first.'); if (/\s/.test(v)) return toast('Just one word.'); const first = mine(n)[0]; postAnswer(n, { word: v.toLowerCase(), bg: ui.bg != null ? ui.bg : (first ? first.body.bg || 0 : 0) }); },
   profile() { ui.profile = true; render(); },
+  friends() { ui.friends = true; render(); },
+  'friends-close'(el, ev) { if (ev.target.closest('.dialog') && !el.classList.contains('round')) return; closeSheet(() => { ui.friends = false; render(); }); },
   'profile-close'(el, ev) { if (ev.target.closest('.dialog') && !el.classList.contains('round')) return; closeSheet(() => { ui.profile = false; render(); }); },
   async 'member-rename'(el) { const b = prompt(`Rename ${el.dataset.name}. Use another friend's exact name to combine them.`, el.dataset.name); if (!b || b.trim() === el.dataset.name) return; let res; const ok = await send(async () => { res = await api.renameMember(me.token, el.dataset.id, b); }); if (ok) toast(res && res.merged ? `Combined with ${res.name}` : 'Renamed'); render(); },
   'sign-out'() { if (!confirm('Sign out on this phone? Your posts stay in the Circle. Sign back in with the same name to pick up where you left off.')) return; me = null; store.del('me'); S = { members: [], posts: [], draw: null, loaded: false }; ui = {}; go('#/'); },
@@ -1399,7 +1409,7 @@ document.addEventListener('click', ev => {
   const el = ev.target.closest('[data-act]'); if (!el || el.disabled) return;
   const f = acts[el.dataset.act]; if (f) { if (el.tagName === 'BUTTON') ev.preventDefault(); f(el, ev); }
 });
-document.addEventListener('keydown', ev => { if (ev.key === 'Escape') { if (ui.profile) { ui.profile = false; render(); } else if (ui.info) { ui.info = null; render(); } else if (ui.bubble) { ui.bubble = null; render(); } else if (ui.tester) { ui.tester = false; render(); } else if (ui.dialog) { ui.dialog = null; render(); } else if (ui.viewer) { ui.viewer = null; render(); } } });
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') { if (ui.friends) { ui.friends = false; render(); } else if (ui.profile) { ui.profile = false; render(); } else if (ui.info) { ui.info = null; render(); } else if (ui.bubble) { ui.bubble = null; render(); } else if (ui.tester) { ui.tester = false; render(); } else if (ui.dialog) { ui.dialog = null; render(); } else if (ui.viewer) { ui.viewer = null; render(); } } });
 document.addEventListener('input', ev => { if (ev.target.id === 'ans') { const b = document.querySelector('#stprev .pn b'); if (b) { const w = ev.target.value.trim(); b.textContent = w || '\u00a0'; b.style.fontSize = (w.length <= 6 ? 26 : w.length <= 9 ? 21 : 16) + 'px'; } } if (ev.target.id === 'bq') bookSearch(ev.target.value); if (ev.target.id === 'cause') { const s = document.getElementById('sugg'); if (s) s.innerHTML = suggHtml(ev.target.value); } });
 document.addEventListener('change', async ev => {
   if (ev.target.id === 'pfile' && ev.target.files[0]) {

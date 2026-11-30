@@ -975,3 +975,6 @@ button.den[disabled]{opacity:1;cursor:default}
 
 .seeall{justify-content:space-between;padding:0 18px 0 20px;width:100%}
 .seeall svg{flex-shrink:0;opacity:.8}
+
+button.orn{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
+.scrim{z-index:40}
