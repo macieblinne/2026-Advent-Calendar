@@ -298,7 +298,8 @@ function render() {
 
   Object.entries(keep).forEach(([id, v]) => { const el = document.getElementById(id); if (el && !el.value) el.value = v; });
   if (focus) { const el = document.getElementById(focus); if (el) { el.focus(); if (el.setSelectionRange && el.type !== 'file') { try { el.setSelectionRange(el.value.length, el.value.length); } catch (e) {} } } }
-  if (ui.viewer && ui.viewerJump) { const el = document.getElementById('slide-' + ui.viewer.at); if (el) el.scrollIntoView({ inline: 'center', block: 'nearest' }); ui.viewerJump = false; }
+  { const st = $app.querySelector('.viewer .strip'); if (st && ui.viewer && !st.dataset.tracked) { st.dataset.tracked = '1'; st.addEventListener('scroll', () => { const mid = st.scrollLeft + st.clientWidth / 2; let best = null, bd = 1e9; st.querySelectorAll('.slide').forEach(s => { const d = Math.abs(s.offsetLeft + s.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = s; } }); if (best && best.id) ui.viewer.at = +best.id.replace('slide-', ''); }, { passive: true }); } }
+  if (ui.viewer && ui.viewer.at != null) { const el = document.getElementById('slide-' + ui.viewer.at); if (el) { const st = el.parentElement; st.scrollLeft = el.offsetLeft - (st.clientWidth - el.offsetWidth) / 2; } ui.viewerJump = false; }
   ui.spin = false;
   fitSheet();
   bindSheet();
@@ -789,7 +790,7 @@ function sheetBodyInner(n) {
     }
     case 'photo': {
       if (d.cats) {
-        const got = mine(n, 'photo'), by = k => got.find(p => p.body.cat === k), extras = got.filter(p => p.body.cat === d.cats.length), X = d.cats.length;
+        const got = mine(n, 'photo'), by = k => got.find(p => +p.body.cat === k), extras = got.filter(p => +p.body.cat === d.cats.length), X = d.cats.length;
         const plus = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>';
         const tile = (id, cat, label, p, busy, repId) => `<div class="slot ${p ? 'has' : ''}"><label class="ptile" for="${id}">${p ? `<img src="${esc(p.body.url)}" alt="${esc(label)}">` : ''}${busy ? '<span class="add"><span class="spinner"></span><span>Adding…</span></span>' : p ? '' : `<span class="add"><span class="plus">${plus}</span><span>Add photo</span></span>`}</label>
           ${p && !busy ? `<button class="rm" data-act="del" data-id="${p.id}" aria-label="Remove ${esc(label)} photo">${I.x}</button>` : ''}<div class="nm">${esc(label)}${p && !busy ? '<i>Tap photo to change</i>' : ''}</div>
@@ -1045,7 +1046,7 @@ function collectionPage(n) {
   } else if (d.type === 'candle') {
     top = windowHtml(posts) + (my ? '' : `<a class="btn" href="#/card/${n}" style="align-self:center">Light your luminaria</a>`); list = [];
   } else if (d.type === 'photo' && d.view === 'mood') {
-    const allPh = posts.filter(p => p.body.url).reverse(), f = ui.cat == null ? -1 : ui.cat, ph = f < 0 ? allPh : allPh.filter(p => p.body.cat === f), left = d.cats.filter((_, k) => !mine(n, 'photo').some(p => p.body.cat === k)).length;
+    const allPh = posts.filter(p => p.body.url).reverse(), f = ui.cat == null ? -1 : ui.cat, ph = f < 0 ? allPh : allPh.filter(p => +p.body.cat === f), left = d.cats.filter((_, k) => !mine(n, 'photo').some(p => +p.body.cat === k)).length;
     top = `<div class="chips" role="group" aria-label="Show">${['All', ...d.short].map((s, k) => `<button class="${f === k - 1 ? 'on' : ''}" data-act="cat" data-k="${k - 1}" aria-pressed="${f === k - 1}">${esc(s)}</button>`).join('')}</div>
       <div class="collage">${ph.map((p, k) => `<button class="shot" data-act="view" data-id="${p.id}" style="transform:rotate(${[-1.2, 0.8, 0, 1.4, -0.6][k % 5]}deg)" aria-label="${esc(d.cats[p.body.cat] || 'Photo')} from ${esc(p.name)}"><img src="${esc(p.body.url)}" alt="${esc(d.cats[p.body.cat] || 'Photo')} from ${esc(p.name)}" loading="lazy"><span class="cap">${av(p.name)}<b>${esc(d.short[p.body.cat] || '')}</b></span></button>`).join('')}</div>
       ${!ph.length ? '<div class="empty" style="margin-top:8px"><div>Nothing pinned here yet.</div></div>' : ''}
@@ -1345,7 +1346,7 @@ const acts = {
   async rename(el) { const a = el.dataset.name, b = prompt('Rename this cause. Use the exact name of another cause to combine them.', a); if (!b || b.trim() === a) return; const ok = await send(() => api.rename(me.token, a, b), 'Renamed'); if (ok) refreshBody(); },
   'draw-ask'() { ui.dialog = { title: 'Draw a cause now?', text: 'One entry is picked at random and everyone will see the result. This can only be done once.', yes: 'Draw a cause', run: async () => { const ok = await send(() => api.draw(me.token)); if (ok) { ui.wheel = true; render(); } } }; render(); },
   'pick-open'(el) { const id = +el.dataset.id; ui.pick = ui.pick === id ? null : id; render(); placePicker(); },
-  async react(el) { const inPicker = el.closest('.picker'); if (inPicker && !el.classList.contains('popped')) { el.classList.add('popped'); inPicker.classList.add('closing'); await new Promise(r => setTimeout(r, 260)); } ui.pick = null; await send(() => api.react(me.token, +el.dataset.id, el.dataset.e)); render(); },
+  async react(el) { const inPicker = el.closest('.picker'); if (inPicker && !el.classList.contains('popped')) { el.classList.add('popped'); inPicker.classList.add('closing'); await new Promise(r => setTimeout(r, 260)); } ui.pick = null; if (ui.viewer && el.closest('.viewer')) { ui.viewer.at = +el.dataset.id; ui.viewerJump = true; } await send(() => api.react(me.token, +el.dataset.id, el.dataset.e)); render(); },
   'del-ask'(el) {
     const id = +el.dataset.id, p = S.posts.find(x => x.id === id); if (!p) return;
     const own = p.member_id === me.id;
@@ -1423,7 +1424,7 @@ document.addEventListener('change', async ev => {
     try { blob = await shrink(ev.target.files[0]); } catch (e) { toast("That photo wouldn't open. Try a different one."); return; }
     const repId = ev.target.dataset.rep ? +ev.target.dataset.rep : null, extra = k >= d.cats.length;
     ui.slotBusy = extra ? (repId ? 'x' + repId : 'new') : k; refreshBody();
-    const old = mine(n, 'photo').filter(p => (extra ? p.id === repId : p.body.cat === k));
+    const old = mine(n, 'photo').filter(p => (extra ? p.id === repId : +p.body.cat === k));
     await send(async () => { const url = await api.upload(blob); for (const p of old) await api.del(me.token, p.id); await api.post(me.token, n, 'photo', { url, cat: k, caption: d.cats[k] || '' }, false); }, 'Added to the mood board');
     ui.slotBusy = null; refreshBody(); return;
   }
