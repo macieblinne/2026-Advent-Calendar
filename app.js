@@ -1345,7 +1345,7 @@ const acts = {
   async del(el) { const ok = await send(() => api.del(me.token, +el.dataset.id)); if (ok) refreshBody(); },
   async rename(el) { const a = el.dataset.name, b = prompt('Rename this cause. Use the exact name of another cause to combine them.', a); if (!b || b.trim() === a) return; const ok = await send(() => api.rename(me.token, a, b), 'Renamed'); if (ok) refreshBody(); },
   'draw-ask'() { ui.dialog = { title: 'Draw a cause now?', text: 'One entry is picked at random and everyone will see the result. This can only be done once.', yes: 'Draw a cause', run: async () => { const ok = await send(() => api.draw(me.token)); if (ok) { ui.wheel = true; render(); } } }; render(); },
-  'pick-open'(el) { const id = +el.dataset.id; ui.pick = ui.pick === id ? null : id; render(); placePicker(); },
+  'pick-open'(el) { const id = +el.dataset.id; ui.pick = ui.pick === id ? null : id; render(); placePicker(); requestAnimationFrame(placePicker); setTimeout(placePicker, 120); document.querySelectorAll('.viewer .slide img').forEach(im => { if (!im.complete) im.addEventListener('load', placePicker, { once: true }); }); },
   async react(el) { const inPicker = el.closest('.picker'); if (inPicker && !el.classList.contains('popped')) { el.classList.add('popped'); inPicker.classList.add('closing'); await new Promise(r => setTimeout(r, 260)); } ui.pick = null; if (ui.viewer && el.closest('.viewer')) { ui.viewer.at = +el.dataset.id; ui.viewerJump = true; } await send(() => api.react(me.token, +el.dataset.id, el.dataset.e)); render(); },
   'del-ask'(el) {
     const id = +el.dataset.id, p = S.posts.find(x => x.id === id); if (!p) return;
