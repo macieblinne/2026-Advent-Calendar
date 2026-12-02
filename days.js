@@ -16,7 +16,7 @@ export const DAYS = [
   { name: 'The Lovers', keys: ['Devotion', 'Keepsakes'], type: 'photo', view: 'mood', max: 4,
     blurb: "The Lovers is the card of the heart's quiet yes. It isn't only about romance. It's about the small things you'd choose again and again without a second thought, the ones that make up the map of who you are. Today, draw your map in pictures. Add four photos: your favorite food, your favorite activity, your favorite Christmas decoration and your dream winter getaway. Then watch them join everyone else's on a shared mood board.",
     cats: ['Favorite food', 'Favorite activity', 'Favorite Christmas decoration', 'Dream winter getaway'],
-    short: ['Food', 'Activity', 'Decoration', 'Aesthetic', 'More'], extraLabel: 'Anything else you love', extraMax: 4,
+    short: ['Food', 'Activity', 'Decoration', 'Getaway', 'More'], extraLabel: 'Anything else you love', extraMax: 4,
     cta: 'Pin your favorites', circle: 'The winter mood board', noun: 'photo', all: 'See the mood board' },
 
   { name: 'Wheel of Fortune', keys: ['Fortune', 'Snowdays'], type: 'pick',
