@@ -305,7 +305,7 @@ function render() {
   bindSheet();
   { const g = $app.querySelector('.spread-grid, .grid'); if (g && ui.top && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) [...g.children].forEach((el, i) => { const row = Math.floor(i / 4), col = i % 4; el.classList.add('gridin'); el.style.animationDelay = ((row + col) * 45) + 'ms'; }); }
   tickNumbers();
-  { const f = $app.querySelector('.circle .feed'); if (f && ui.pick != null) { const y0 = f.scrollTop, t0 = Date.now(); const onScroll = () => { if (ui.pick == null) { f.removeEventListener('scroll', onScroll); return; } if (Date.now() - t0 < 400 || Math.abs(f.scrollTop - y0) < 24) return; f.removeEventListener('scroll', onScroll); ui.pick = null; render(); }; f.addEventListener('scroll', onScroll, { passive: true }); } }
+  { const f = $app.querySelector('.viewer .strip') || $app.querySelector('.circle .feed'); if (f && ui.pick != null) { const y0 = f.scrollTop, x0 = f.scrollLeft, t0 = Date.now(); const onScroll = () => { if (ui.pick == null) { f.removeEventListener('scroll', onScroll); return; } if (Date.now() - t0 < 400 || (Math.abs(f.scrollTop - y0) < 24 && Math.abs(f.scrollLeft - x0) < 24)) return; f.removeEventListener('scroll', onScroll); ui.pick = null; render(); }; f.addEventListener('scroll', onScroll, { passive: true }); } }
   if (ui.spin && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) { const st = document.querySelector('.cardpage .stage'); if (st && !st.querySelector('.rburst')) { const b = document.createElement('span'); b.className = 'rburst'; b.setAttribute('aria-hidden', 'true');
     for (let k = 0; k < 14; k++) { const s = document.createElement('i'); const ang = (k / 14) * Math.PI * 2 + (k % 2) * 0.2, r = 150 + (k % 3) * 40; s.style.setProperty('--tx', (Math.cos(ang) * r).toFixed(0) + 'px'); s.style.setProperty('--ty', (Math.sin(ang) * r).toFixed(0) + 'px'); s.style.animationDelay = (1.15 + (k % 4) * 0.05) + 's'; s.innerHTML = I.spark(k % 3 ? 9 : 14, k % 2 ? '#F5F8FF' : '#DDF23C'); b.appendChild(s); }
     st.appendChild(b); setTimeout(() => b.remove(), 2600); } }
@@ -1407,7 +1407,9 @@ const acts = {
 };
 
 document.addEventListener('click', ev => {
-  const el = ev.target.closest('[data-act]'); if (!el || el.disabled) return;
+  const el = ev.target.closest('[data-act]');
+  if (ui.pick != null && !ev.target.closest('.picker') && !(el && el.dataset.act === 'pick-open')) { ui.pick = null; render(); if (!el) return; }
+  if (!el || el.disabled) return;
   const f = acts[el.dataset.act]; if (f) { if (el.tagName === 'BUTTON') ev.preventDefault(); f(el, ev); }
 });
 document.addEventListener('keydown', ev => { if (ev.key === 'Escape') { if (ui.friends) { ui.friends = false; render(); } else if (ui.profile) { ui.profile = false; render(); } else if (ui.info) { ui.info = null; render(); } else if (ui.bubble) { ui.bubble = null; render(); } else if (ui.tester) { ui.tester = false; render(); } else if (ui.dialog) { ui.dialog = null; render(); } else if (ui.viewer) { ui.viewer = null; render(); } } });

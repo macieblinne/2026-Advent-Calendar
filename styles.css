@@ -981,3 +981,5 @@ button.orn{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:
 .frlist .entry{padding:0 16px 0 8px;min-height:50px;gap:12px}
 .frlist .entry small{font-size:13px}
 .viewer .slide img{height:68dvh;width:100%;max-width:430px}
+.picker{height:50px;border-radius:25px;padding:0 6px;gap:0}
+.picker button{width:40px;height:40px;font-size:21px}
