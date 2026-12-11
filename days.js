@@ -77,7 +77,7 @@ export const DAYS = [
     cta: 'Share what you saw', circle: 'Out in the cold', noun: 'photo' },
 
   { name: 'The Empress', keys: ['Abundance', 'Sweets'], type: 'recipe',
-    blurb: "The Empress rests in a garden where everything blooms at once, a crown of twelve stars in her hair. She is the mother of abundance. Her magic is the warmth of a full kitchen and a table with room for one more. To feed someone is to tell them they belong. Today I'm sharing the cookies I grew up on. Biscochitos were on every holiday table of my childhood, and one bite still turns any kitchen into my grandmother's.",
+    blurb: "The Empress rests in a garden where everything blooms at once, a crown of twelve stars in her hair. She is the mother of abundance. Her magic is the warmth of a full kitchen and a table with room for one more. To feed someone is to tell them they belong. Today I'm sharing the cookies I grew up on. Biscochitos were on every holiday table of my childhood, and one bite still makes any kitchen smell like home.",
     cta: 'Open the recipe',
     recipe: { title: 'New Mexico Biscochitos', makes: 'Makes about 3 dozen', time: 'About 1 hour',
       intro: "New Mexico's state cookie, and the taste of every Christmas I can remember. Crisp, buttery and scented with anise and orange, then rolled in cinnamon sugar. One bite and the kitchen fills up with people you love. Adapted from Some the Wiser.",
