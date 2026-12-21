@@ -595,7 +595,7 @@ function stampBg(d, k) {
   return { css: `background:#101B45 url('${esc(s)}') center/cover;color:#F5F8FF`, photo: true };
 }
 function stamp(d, word, k, o = {}) {
-  const b = stampBg(d, k), w = word || '', fs = o.big ? (w.length <= 6 ? 26 : w.length <= 9 ? 21 : 16) : (w.length <= 6 ? 15 : w.length <= 9 ? 12 : 10);
+  const b = stampBg(d, k), w = word || '', L = Math.max(...w.split(/\s+/).map(x => x.length), 1), fit = (big) => { const base = big ? 26 : 15, cap = big ? 112 : 58; return Math.max(big ? 11 : 6.5, Math.min(base, cap / (L * 0.68))); }, fs = +fit(o.big).toFixed(1);
   return `<span class="pstamp ${o.big ? 'big' : ''} ${b.photo ? 'photo' : ''} ${o.hot ? 'hot' : ''}"><span class="pn" style="${b.css}"><b style="font-size:${fs}px">${esc(w) || '&nbsp;'}</b><span class="top"><i>Winter Oracle</i></span><small>${YEAR + 1}</small></span>${o.who ? `<span class="pm ${o.me ? 'me' : ''}">${esc(o.who)}</span>` : ''}</span>`;
 }
 function stampBody(n, d, first, edit) {
